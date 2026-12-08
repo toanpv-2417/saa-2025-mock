@@ -1,0 +1,19 @@
+import { dictionaries } from "@/lib/i18n/dictionaries";
+import { getLocaleFromCookies } from "@/lib/i18n/get-locale-from-cookies";
+import { LoginBackground } from "./login-background";
+import { LoginFooter } from "./login-footer";
+import { LoginHeader } from "./login-header";
+import { LoginHero } from "./login-hero";
+
+export async function LoginScreen() {
+  const locale = await getLocaleFromCookies();
+  const dict = dictionaries[locale];
+  return (
+    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-page">
+      <LoginBackground />
+      <LoginHeader locale={locale} dict={dict} />
+      <LoginHero dict={dict} />
+      <LoginFooter text={dict.footer} />
+    </div>
+  );
+}
