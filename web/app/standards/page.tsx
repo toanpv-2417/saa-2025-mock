@@ -4,7 +4,7 @@ import { ComingSoonPlaceholder } from "@/components/layout/coming-soon-placehold
 export default function StandardsPage() {
   return (
     <Suspense fallback={null}>
-      <ComingSoonPlaceholder title="Tiêu chuẩn chung" />
+      <ComingSoonPlaceholder titleKey="standards" />
     </Suspense>
   );
 }

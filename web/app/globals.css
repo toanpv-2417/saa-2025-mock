@@ -12,6 +12,13 @@
   --color-badge: #d4271d;
   --color-kudos-surface: #0f0f0f;
   --color-tile-shade: #1c2b35;
+  --color-kudos-card: #fff8e1;
+  --color-kudos-quote: #ffea9e66;
+  --color-kudos-muted: #999999;
+  --color-kudos-panel: #00070c;
+  --color-kudos-heart-idle: #999999;
+  --color-gold-tint: #ffea9e1a;
+  --color-spotlight-highlight: #f17676;
   --breakpoint-design: 90rem;
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-alt: var(--font-montserrat-alternates), var(--font-montserrat), sans-serif;
@@ -28,6 +35,13 @@ body {
   background: var(--color-page);
   color: #fff;
   font-family: var(--font-sans);
+}
+
+@keyframes kudos-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { ComingSoonPlaceholder } from "@/components/layout/coming-soon-placeholder";
+import { KudosScreen } from "@/components/kudos/kudos-screen";
 
 export default function SunKudosPage() {
   return (
     <Suspense fallback={null}>
-      <ComingSoonPlaceholder title="Sun* Kudos" />
+      <KudosScreen />
     </Suspense>
   );
 }

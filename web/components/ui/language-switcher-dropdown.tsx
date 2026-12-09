@@ -6,7 +6,7 @@ import { useCallback, useRef, useState } from "react";
 import { useDismissOnOutside } from "@/lib/hooks/use-dismiss-on-outside";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { setLocaleCookie } from "@/lib/i18n/set-locale-cookie";
-import { LOCALES, type Locale } from "@/lib/i18n/types";
+import { HTML_LANG, LOCALES, type Locale } from "@/lib/i18n/types";
 
 interface LanguageSwitcherDropdownProps {
   current: Locale;
@@ -28,8 +28,9 @@ export function LanguageSwitcherDropdown({ current, label }: LanguageSwitcherDro
   useDismissOnOutside(open, rootRef, close);
 
   function select(locale: Locale) {
-    setLocaleCookie(locale);
     setOpen(false);
+    if (locale === current) return;
+    setLocaleCookie(locale);
     router.refresh();
   }
 
@@ -55,15 +56,18 @@ export function LanguageSwitcherDropdown({ current, label }: LanguageSwitcherDro
       {open && (
         <div
           role="menu"
-          className="absolute top-full right-0 mt-1 w-[108px] rounded border border-lang-border bg-page p-1"
+          aria-label={label}
+          className="absolute top-full right-0 z-30 mt-1 flex w-[122px] flex-col rounded-lg border border-lang-border bg-kudos-panel p-1.5"
         >
           {LOCALES.map((locale) => (
             <button
               key={locale}
               type="button"
               role="menuitem"
+              lang={HTML_LANG[locale]}
+              aria-current={locale === current ? "true" : undefined}
               onClick={() => select(locale)}
-              className={`${itemClass} w-full`}
+              className={`${itemClass} w-full justify-center ${locale === current ? "rounded-sm bg-gold/20" : ""}`}
             >
               <Flag locale={locale} />
               {dictionaries[locale].code}
