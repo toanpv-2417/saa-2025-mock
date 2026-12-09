@@ -1,5 +1,6 @@
 import { KudosPromoSection } from "@/components/kudos/kudos-promo-section";
 import { SiteShell } from "@/components/layout/site-shell";
+import { getLocaleFromCookies } from "@/lib/i18n/get-locale-from-cookies";
 import {
   getAwards,
   getEventInfo,
@@ -11,11 +12,12 @@ import { HomeHeroBackground, HomeHeroSection } from "./home-hero-section";
 import { RootFurtherSection } from "./root-further-section";
 
 export async function HomeScreen() {
+  const locale = await getLocaleFromCookies();
   const [event, content, awards, promo] = await Promise.all([
     getEventInfo(),
-    getRootFurtherContent(),
-    getAwards(),
-    getKudosPromo(),
+    getRootFurtherContent(locale),
+    getAwards(locale),
+    getKudosPromo(locale),
   ]);
   return (
     <SiteShell>

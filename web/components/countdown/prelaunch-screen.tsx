@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getLocaleFromCookies } from "@/lib/i18n/get-locale-from-cookies";
 import { siteDictionaries } from "@/lib/i18n/site-dictionaries";
 import { getEventInfo, getPrelaunchSchedule } from "@/lib/services/saa-content-service";
+import { HtmlLangSync } from "@/components/layout/html-lang-sync";
 import { PrelaunchCountdown } from "./prelaunch-countdown";
 
 export async function PrelaunchScreen() {
@@ -13,6 +14,7 @@ export async function PrelaunchScreen() {
   const dict = siteDictionaries[locale];
   return (
     <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-page px-4 py-24 md:pt-0 md:pb-[185px]">
+      <HtmlLangSync locale={locale} />
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <Image
           src="/assets/saa/keyvisual-countdown-bg.jpg"

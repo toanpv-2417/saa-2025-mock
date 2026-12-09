@@ -3,6 +3,7 @@ import { KudosPromoSection } from "@/components/kudos/kudos-promo-section";
 import { SiteShell } from "@/components/layout/site-shell";
 import { RootFurtherLogo } from "@/components/ui/root-further-logo";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { getLocaleFromCookies } from "@/lib/i18n/get-locale-from-cookies";
 import { getAwards, getKudosPromo } from "@/lib/services/saa-content-service";
 import { AwardCategoryNav } from "./award-category-nav";
 import { AwardDetailCard } from "./award-detail-card";
@@ -19,7 +20,8 @@ function AwardsHeroBackground() {
 }
 
 export async function AwardsScreen() {
-  const [awards, promo] = await Promise.all([getAwards(), getKudosPromo()]);
+  const locale = await getLocaleFromCookies();
+  const [awards, promo] = await Promise.all([getAwards(locale), getKudosPromo(locale)]);
   const navItems = awards.map((award) => ({ slug: award.slug, label: award.navLabel }));
   return (
     <SiteShell>

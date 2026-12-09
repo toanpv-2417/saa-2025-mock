@@ -2,7 +2,7 @@ import type { Award } from "@/types/saa";
 
 const PER_AWARD = "cho mỗi giải thưởng";
 
-export const awards: Award[] = [
+export const awardsVn: Award[] = [
   {
     slug: "top-talent",
     name: "Top Talent",
