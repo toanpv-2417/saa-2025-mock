@@ -11,6 +11,7 @@ import {
   type KudosFilter,
 } from "@/lib/kudos/kudos-board-selectors";
 import type { KudoView } from "@/types/kudos";
+import { KudosComposeDialog } from "./kudos-compose-dialog";
 import { KudosToast } from "./kudos-toast";
 
 const TOAST_DURATION_MS = 2500;
@@ -28,6 +29,10 @@ interface KudosBoardContextValue {
   heartLabel: (kudo: KudoView) => string;
   toggleLike: (kudo: KudoView) => void;
   copyLink: (kudoId: string) => Promise<void>;
+  showToast: (message: string) => void;
+  addKudo: (kudo: KudoView) => void;
+  sentKudosDelta: number;
+  openComposer: () => void;
 }
 
 const KudosBoardContext = createContext<KudosBoardContextValue | null>(null);
@@ -42,11 +47,16 @@ interface KudosBoardProviderProps {
   locale: Locale;
   currentUserId: string;
   kudos: KudoView[];
+  hashtags: string[];
   children: ReactNode;
 }
 
-export function KudosBoardProvider({ locale, currentUserId, kudos, children }: KudosBoardProviderProps) {
+export function KudosBoardProvider({ locale, currentUserId, kudos: initialKudos, hashtags, children }: KudosBoardProviderProps) {
   const dict = kudosDictionaries[locale];
+  const [kudos, setKudos] = useState<KudoView[]>(initialKudos);
+  const [sentKudosDelta, setSentKudosDelta] = useState(0);
+  const [composerOpen, setComposerOpen] = useState(false);
+  const composerTrigger = useRef<HTMLElement | null>(null);
   const [filter, setFilter] = useState<KudosFilter>({ hashtag: null, department: null });
   const [likedIds, setLikedIds] = useState<ReadonlySet<string>>(() => new Set());
   const [toast, setToast] = useState<string | null>(null);
@@ -86,6 +96,21 @@ export function KudosBoardProvider({ locale, currentUserId, kudos, children }: K
     [dict.linkCopied, showToast],
   );
 
+  const addKudo = useCallback((kudo: KudoView) => {
+    setKudos((previous) => [kudo, ...previous]);
+    setSentKudosDelta((count) => count + 1);
+  }, []);
+
+  const openComposer = useCallback(() => {
+    composerTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setComposerOpen(true);
+  }, []);
+
+  const closeComposer = useCallback(() => {
+    setComposerOpen(false);
+    requestAnimationFrame(() => composerTrigger.current?.focus());
+  }, []);
+
   const value = useMemo<KudosBoardContextValue>(
     () => ({
       locale,
@@ -100,13 +125,33 @@ export function KudosBoardProvider({ locale, currentUserId, kudos, children }: K
       heartLabel: (kudo) => formatHeartCount(hearts(kudo), locale),
       toggleLike,
       copyLink,
+      showToast,
+      addKudo,
+      sentKudosDelta,
+      openComposer,
     }),
-    [locale, dict, currentUserId, filter, filteredKudos, highlightKudos, likedIds, hearts, toggleLike, copyLink],
+    [
+      locale,
+      dict,
+      currentUserId,
+      filter,
+      filteredKudos,
+      highlightKudos,
+      likedIds,
+      hearts,
+      toggleLike,
+      copyLink,
+      showToast,
+      addKudo,
+      sentKudosDelta,
+      openComposer,
+    ],
   );
 
   return (
     <KudosBoardContext.Provider value={value}>
       {children}
+      {composerOpen && <KudosComposeDialog hashtagOptions={hashtags} onClose={closeComposer} />}
       <KudosToast message={toast} />
     </KudosBoardContext.Provider>
   );

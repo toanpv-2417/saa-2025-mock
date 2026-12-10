@@ -5,6 +5,8 @@ const AVATAR_FEMALE = "/assets/kudos/avatars/avatar-2.png";
 const AVATAR_GIFT = "/assets/kudos/avatars/avatar-3.png";
 const SAMPLE_IMAGE = "/assets/kudos/sample-image.jpg";
 
+export const ANONYMOUS_AVATAR = AVATAR_GIFT;
+
 export const CURRENT_SUNNER_ID = "sunner-current";
 
 export const sunners: Sunner[] = [

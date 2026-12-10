@@ -4,6 +4,7 @@ import { formatKudoTime } from "@/lib/kudos/kudos-board-selectors";
 import type { KudoView } from "@/types/kudos";
 import { PenIcon } from "@/components/ui/icons";
 import { useKudosBoard } from "./kudos-board-provider";
+import { KudoFormattedContent } from "./kudo-formatted-content";
 import { SendIcon } from "./kudos-icons";
 import { KudosSunnerInfo } from "./kudos-sunner-info";
 
@@ -11,7 +12,7 @@ export function KudosParties({ kudo }: { kudo: KudoView }) {
   const { dict } = useKudosBoard();
   return (
     <div className="flex items-start justify-between gap-1">
-      <KudosSunnerInfo sunner={kudo.sender} />
+      <KudosSunnerInfo sunner={kudo.sender} anonymous={kudo.anonymous} />
       <span className="shrink-0 py-2 sm:py-4">
         <SendIcon className="size-6 text-page sm:size-8" />
         <span className="sr-only">{dict.sentTo}</span>
@@ -51,7 +52,7 @@ export function KudosQuote({ content, lineClampClass }: KudosQuoteProps) {
       <p
         className={`text-base leading-7 font-bold text-page sm:text-justify sm:text-xl sm:leading-8 ${lineClampClass}`}
       >
-        {content}
+        <KudoFormattedContent content={content} />
       </p>
     </blockquote>
   );

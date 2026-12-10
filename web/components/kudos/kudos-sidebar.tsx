@@ -26,13 +26,13 @@ interface KudosSidebarProps {
 }
 
 export function KudosSidebar({ stats, giftRecipients }: KudosSidebarProps) {
-  const { dict } = useKudosBoard();
+  const { dict, sentKudosDelta } = useKudosBoard();
   return (
     <aside className="flex flex-col gap-6 lg:sticky lg:top-24">
       <div className={`${PANEL_CLASS} flex flex-col gap-4 p-6`}>
         <dl className="flex flex-col gap-4">
           <StatRow label={dict.stats.kudosReceived} value={stats.kudosReceived} />
-          <StatRow label={dict.stats.kudosSent} value={stats.kudosSent} />
+          <StatRow label={dict.stats.kudosSent} value={stats.kudosSent + sentKudosDelta} />
           <StatRow label={dict.stats.heartsReceived} value={stats.heartsReceived}>
             {stats.heartMultiplier > 1 && (
               <span className="relative ml-0.5 inline-flex shrink-0">
