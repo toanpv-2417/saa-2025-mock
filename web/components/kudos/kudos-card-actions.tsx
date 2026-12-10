@@ -11,16 +11,18 @@ export const CARD_TEXT_BUTTON_CLASS =
   "flex items-center gap-1 rounded px-2 py-2 text-sm leading-6 font-bold tracking-[0.15px] whitespace-nowrap text-page transition-colors duration-200 hover:bg-gold/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-page sm:p-4 sm:text-base";
 
 export function KudosHeartButton({ kudo }: { kudo: KudoView }) {
-  const { dict, currentUserId, isLiked, heartLabel, toggleLike } = useKudosBoard();
+  const { dict, currentUserId, isLiked, isLikePending, heartLabel, toggleLike } = useKudosBoard();
   const liked = isLiked(kudo.id);
   const isOwn = kudo.sender.id === currentUserId;
   const count = heartLabel(kudo);
+  const pending = isLikePending(kudo.id);
   return (
     <button
       type="button"
       onClick={() => toggleLike(kudo)}
       disabled={isOwn}
       aria-pressed={liked}
+      aria-busy={pending}
       aria-label={`${isOwn ? dict.ownKudoLike : liked ? dict.unlike : dict.like} – ${dict.heartCount(count)}`}
       title={isOwn ? dict.ownKudoLike : undefined}
       className="group flex items-center gap-1 rounded py-3 text-2xl leading-8 font-bold text-page focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-page disabled:cursor-not-allowed"

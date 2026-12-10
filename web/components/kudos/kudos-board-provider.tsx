@@ -10,6 +10,7 @@ import {
   selectHighlightKudos,
   type KudosFilter,
 } from "@/lib/kudos/kudos-board-selectors";
+import { useKudoLikes } from "@/lib/hooks/use-kudo-likes";
 import type { KudoView } from "@/types/kudos";
 import { KudosComposeDialog } from "./kudos-compose-dialog";
 import { KudosToast } from "./kudos-toast";
@@ -27,6 +28,7 @@ interface KudosBoardContextValue {
   highlightKudos: KudoView[];
   isLiked: (kudoId: string) => boolean;
   heartLabel: (kudo: KudoView) => string;
+  isLikePending: (kudoId: string) => boolean;
   toggleLike: (kudo: KudoView) => void;
   copyLink: (kudoId: string) => Promise<void>;
   showToast: (message: string) => void;
@@ -58,7 +60,7 @@ export function KudosBoardProvider({ locale, currentUserId, kudos: initialKudos,
   const [composerOpen, setComposerOpen] = useState(false);
   const composerTrigger = useRef<HTMLElement | null>(null);
   const [filter, setFilter] = useState<KudosFilter>({ hashtag: null, department: null });
-  const [likedIds, setLikedIds] = useState<ReadonlySet<string>>(() => new Set());
+  const { likedIds, pendingIds, toggleLike } = useKudoLikes(currentUserId);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -68,19 +70,6 @@ export function KudosBoardProvider({ locale, currentUserId, kudos: initialKudos,
 
   const filteredKudos = useMemo(() => filterKudos(kudos, filter), [kudos, filter]);
   const highlightKudos = useMemo(() => selectHighlightKudos(filteredKudos, (k) => k.hearts), [filteredKudos]);
-
-  const toggleLike = useCallback(
-    (kudo: KudoView) => {
-      if (kudo.sender.id === currentUserId) return;
-      setLikedIds((previous) => {
-        const next = new Set(previous);
-        if (next.has(kudo.id)) next.delete(kudo.id);
-        else next.add(kudo.id);
-        return next;
-      });
-    },
-    [currentUserId],
-  );
 
   const showToast = useCallback((message: string) => {
     clearTimeout(toastTimer.current);
@@ -122,8 +111,9 @@ export function KudosBoardProvider({ locale, currentUserId, kudos: initialKudos,
       filteredKudos,
       highlightKudos,
       isLiked: (kudoId) => likedIds.has(kudoId),
+      isLikePending: (kudoId) => pendingIds.has(kudoId),
       heartLabel: (kudo) => formatHeartCount(hearts(kudo), locale),
-      toggleLike,
+      toggleLike: (kudo) => void toggleLike(kudo),
       copyLink,
       showToast,
       addKudo,
@@ -138,6 +128,7 @@ export function KudosBoardProvider({ locale, currentUserId, kudos: initialKudos,
       filteredKudos,
       highlightKudos,
       likedIds,
+      pendingIds,
       hearts,
       toggleLike,
       copyLink,
