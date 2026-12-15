@@ -1,8 +1,15 @@
 import Image from "next/image";
+import type { LoginErrorCode } from "@/lib/auth/auth-routes";
 import type { Dictionary } from "@/lib/i18n/types";
 import { GoogleLoginButton } from "./google-login-button";
 
-export function LoginHero({ dict }: { dict: Dictionary }) {
+interface LoginHeroProps {
+  dict: Dictionary;
+  errorCode: LoginErrorCode | null;
+}
+
+export function LoginHero({ dict, errorCode }: LoginHeroProps) {
+  const errorText = errorCode ? (errorCode === "session_expired" ? dict.sessionExpired : dict.loginError) : null;
   return (
     <main className="relative z-10 flex flex-1 px-6 pt-[88px] pb-12 max-md:px-4 md:px-12 md:pt-[152px] md:pb-16 lg:px-36 lg:pt-[184px] lg:pb-24">
       <div className="mx-auto flex w-full max-w-[1152px] flex-col items-start pt-12 lg:pt-[104px]">
@@ -23,7 +30,7 @@ export function LoginHero({ dict }: { dict: Dictionary }) {
             <span className="block">{dict.subtitle}</span>
             <span className="block">{dict.tagline}</span>
           </p>
-          <GoogleLoginButton label={dict.loginButton} errorText={dict.loginError} />
+          <GoogleLoginButton label={dict.loginButton} errorText={errorText} failureText={dict.loginError} />
         </div>
       </div>
     </main>

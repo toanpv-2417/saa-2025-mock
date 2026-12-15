@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { AUTH_COOKIE_NAME } from "./support/fake-auth-session";
 
 async function useLocale(context: BrowserContext, locale: "vn" | "en") {
   await context.addCookies([{ name: "NEXT_LOCALE", value: locale, url: "http://localhost" }]);
@@ -73,6 +74,7 @@ test.describe("Multilingual (VN / EN)", () => {
     await expect(page.getByRole("heading", { name: "Event starts in" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
+    await context.clearCookies({ name: AUTH_COOKIE_NAME });
     await page.goto("/login");
     await expect(page.getByText("Start your journey with SAA 2025.")).toBeVisible();
   });

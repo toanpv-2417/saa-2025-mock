@@ -9,6 +9,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     tagline: "Đăng nhập để khám phá!",
     loginButton: "LOGIN With Google",
     loginError: "Đăng nhập không thành công. Vui lòng thử lại.",
+    sessionExpired: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
     footer: "Bản quyền thuộc về Sun* © 2025",
   },
   en: {
@@ -19,6 +20,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     tagline: "Log in to explore!",
     loginButton: "LOGIN With Google",
     loginError: "Login failed. Please try again.",
+    sessionExpired: "Your session has expired. Please log in again.",
     footer: "Copyright © 2025 Sun*",
   },
 };

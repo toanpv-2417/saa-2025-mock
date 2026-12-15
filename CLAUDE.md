@@ -1,7 +1,8 @@
 # SAA 2025 — Front-End Mock
 
-Front-End-only mock of SAA 2025. UI is built from MoMorph specs and the Figma design, with mock data.
-No backend, no Supabase, no real API calls.
+Front-End mock of SAA 2025. UI is built from MoMorph specs and the Figma design, with mock data.
+The one real integration is sign-in: Supabase Auth with Google OAuth (see `web/README.md`).
+No other backend, no database tables, no other real API calls.
 
 ## Repository layout
 
@@ -36,7 +37,7 @@ Never put front-end source outside `web/`. Run all npm/npx commands from `web/`.
 | Dev server | `npm run dev` (http://localhost:3000) |
 | Build / type check | `npm run build` (also `npx tsc --noEmit`) |
 | Lint | `npm run lint` |
-| E2E / visual | `npx playwright test` (Playwright to be added as devDependency when the first screen is implemented) |
+| E2E / visual | `npx playwright test` (own dev server on :3100 + fake Supabase Auth; stop your `npm run dev` first) |
 
 ## Conventions
 
@@ -62,8 +63,11 @@ web/
 - Server Components by default; add `"use client"` only for interactivity/state.
 - Build reusable components first; screens compose them. No duplicated markup across screens.
 - Strict TypeScript: no `any`, typed props, typed mock data shared via `types/`.
-- Mock data only: components read through `lib/services/*` (never hardcode data in JSX), so a real API
-  could replace it later without touching UI. No fetches to external backends, no Supabase, no env secrets.
+- Mock data only for features: components read through `lib/services/*` (never hardcode data in JSX), so a
+  real API could replace it later without touching UI. Supabase is used for auth only (`lib/supabase/`,
+  `lib/auth/`, `proxy.ts`); only the public `NEXT_PUBLIC_SUPABASE_*` values, never a service-role key.
+- Protected routes: everything except `/login`, `/countdown`, `/auth/callback`. Enforce on the server
+  (`proxy.ts` + `requireUser()`), never by client checks alone.
 - Styling with Tailwind utilities; design tokens (colors, fonts, spacing, radii) defined once in
   `app/globals.css` `@theme`, taken from the Figma/MoMorph variables — no ad-hoc hex values in components.
 - Use `next/image` for images and `next/font` for fonts.

@@ -1,28 +1,39 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { signInWithGoogleMock } from "@/lib/services/mock-auth-service";
+import { useEffect, useState } from "react";
+import { AUTH_CALLBACK_PATH } from "@/lib/auth/auth-routes";
+import { createSupabaseBrowserClient } from "@/lib/supabase/browser-client";
 
 interface GoogleLoginButtonProps {
   label: string;
-  errorText: string;
+  errorText: string | null;
+  failureText: string;
 }
 
-export function GoogleLoginButton({ label, errorText }: GoogleLoginButtonProps) {
-  const router = useRouter();
+export function GoogleLoginButton({ label, errorText, failureText }: GoogleLoginButtonProps) {
   const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [message, setMessage] = useState(errorText);
+
+  useEffect(() => {
+    const resetOnBackNavigation = (event: PageTransitionEvent) => {
+      if (event.persisted) setLoading(false);
+    };
+    window.addEventListener("pageshow", resetOnBackNavigation);
+    return () => window.removeEventListener("pageshow", resetOnBackNavigation);
+  }, []);
 
   async function handleClick() {
     setLoading(true);
-    setFailed(false);
+    setMessage(null);
     try {
-      await signInWithGoogleMock();
-      router.push("/todo");
+      const { error } = await createSupabaseBrowserClient().auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}${AUTH_CALLBACK_PATH}` },
+      });
+      if (error) throw error;
     } catch {
-      setFailed(true);
+      setMessage(failureText);
       setLoading(false);
     }
   }
@@ -53,9 +64,9 @@ export function GoogleLoginButton({ label, errorText }: GoogleLoginButtonProps) 
           <Image src="/login/google.svg" alt="" aria-hidden width={24} height={24} />
         )}
       </button>
-      {failed && (
+      {message && (
         <p role="alert" className="text-sm font-medium text-red-300">
-          {errorText}
+          {message}
         </p>
       )}
     </div>
