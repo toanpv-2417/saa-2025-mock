@@ -1,6 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { PenIcon } from "@/components/ui/icons";
-import type { KudosDictionary } from "@/lib/i18n/kudos-dictionaries";
+import { useKudosBoard } from "./kudos-board-provider";
 import { SearchIcon } from "./kudos-icons";
 
 const PILL_CLASS =
@@ -22,11 +24,8 @@ export function KudosHeroBackground() {
   );
 }
 
-interface KudosHeroSectionProps {
-  dict: KudosDictionary;
-}
-
-export function KudosHeroSection({ dict }: KudosHeroSectionProps) {
+export function KudosHeroSection() {
+  const { dict, openComposer } = useKudosBoard();
   return (
     <section aria-labelledby="kudos-hero-title" className="flex flex-col gap-10 md:gap-16">
       <div className="flex flex-col gap-2.5">
@@ -46,7 +45,7 @@ export function KudosHeroSection({ dict }: KudosHeroSectionProps) {
         />
       </div>
       <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
-        <button type="button" className={`${PILL_CLASS} lg:w-[738px]`}>
+        <button type="button" aria-haspopup="dialog" onClick={openComposer} className={`${PILL_CLASS} lg:w-[738px]`}>
           <PenIcon className="size-6 shrink-0" />
           <span className="truncate">{dict.composePlaceholder}</span>
         </button>

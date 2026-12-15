@@ -47,6 +47,7 @@ test.describe("Sun* Kudos - Live board", () => {
     await expect(liked).toHaveAttribute("aria-pressed", "true");
     await expect(liked).toContainText("1.001");
     await expect(page.locator("#kudo-1").getByTestId("kudo-heart-count")).toHaveText("1.001");
+    await expect(liked).toHaveAttribute("aria-busy", "false");
     await liked.click();
     await expect(highlightList(page).getByRole("button", { name: /^Thả tim/ })).toContainText("1.000");
   });

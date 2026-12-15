@@ -1,4 +1,5 @@
 import type { HeroTitle } from "@/types/kudos";
+import { kudosComposeDictionaries, type KudosComposeDictionary } from "./kudos-compose-dictionaries";
 import type { Locale } from "./types";
 
 export interface KudosDictionary {
@@ -41,6 +42,7 @@ export interface KudosDictionary {
   spotlightBoardLabel: string;
   panZoom: string;
   feedReceived: (name: string) => string;
+  compose: KudosComposeDictionary;
 }
 
 const heroTitles: Record<HeroTitle, string> = {
@@ -91,6 +93,7 @@ export const kudosDictionaries: Record<Locale, KudosDictionary> = {
     spotlightBoardLabel: "Bảng Spotlight người nhận Kudos",
     panZoom: "Pan/Zoom",
     feedReceived: (name) => `${name} đã nhận được một Kudos mới`,
+    compose: kudosComposeDictionaries.vn,
   },
   en: {
     heroTitle: "Recognition and appreciation system",
@@ -132,5 +135,6 @@ export const kudosDictionaries: Record<Locale, KudosDictionary> = {
     spotlightBoardLabel: "Spotlight board of Kudos recipients",
     panZoom: "Pan/Zoom",
     feedReceived: (name) => `${name} received a new Kudos`,
+    compose: kudosComposeDictionaries.en,
   },
 };

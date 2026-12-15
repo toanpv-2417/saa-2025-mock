@@ -17,12 +17,12 @@ export async function KudosScreen() {
   return (
     <SiteShell>
       {() => (
-        <KudosBoardProvider locale={locale} currentUserId={board.currentUserId} kudos={board.kudos}>
+        <KudosBoardProvider locale={locale} currentUserId={board.currentUserId} kudos={board.kudos} hashtags={board.hashtags}>
           <KudosHeroBackground />
           <div className="relative flex flex-col gap-20 pt-[120px] pb-24 md:pt-[184px] lg:gap-[120px] lg:pb-[120px]">
             <div className="flex flex-col gap-16">
               <div className={CONTAINER_CLASS}>
-                <KudosHeroSection dict={dict} />
+                <KudosHeroSection />
               </div>
               <KudosHighlightSection hashtags={board.hashtags} departments={board.departments} />
             </div>

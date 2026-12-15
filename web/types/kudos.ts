@@ -23,6 +23,16 @@ export interface Kudo {
 export interface KudoView extends Omit<Kudo, "senderId" | "receiverId"> {
   sender: Sunner;
   receiver: Sunner;
+  anonymous?: boolean;
+}
+
+export interface NewKudoInput {
+  receiverId: string;
+  title: string;
+  content: string;
+  hashtags: string[];
+  images: string[];
+  anonymousName: string | null;
 }
 
 export interface KudosStats {

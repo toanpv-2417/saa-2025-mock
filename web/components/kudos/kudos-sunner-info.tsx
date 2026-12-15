@@ -11,9 +11,10 @@ const BADGE_IMAGES: Record<Sunner["heroTitle"], string> = {
 
 interface KudosSunnerInfoProps {
   sunner: Sunner;
+  anonymous?: boolean;
 }
 
-export function KudosSunnerInfo({ sunner }: KudosSunnerInfoProps) {
+export function KudosSunnerInfo({ sunner, anonymous = false }: KudosSunnerInfoProps) {
   const { dict } = useKudosBoard();
   return (
     <div className="flex min-w-0 flex-1 flex-col items-center gap-[13px]">
@@ -28,6 +29,7 @@ export function KudosSunnerInfo({ sunner }: KudosSunnerInfoProps) {
         <p className="w-full truncate text-center text-sm leading-6 font-bold tracking-[0.15px] text-page sm:text-base">
           {sunner.name}
         </p>
+        {!anonymous && (
         <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
           <span className="text-xs leading-5 font-bold tracking-[0.1px] text-kudos-muted sm:text-sm">
             {sunner.department}
@@ -41,6 +43,7 @@ export function KudosSunnerInfo({ sunner }: KudosSunnerInfoProps) {
             className="h-[19px] w-[109px]"
           />
         </div>
+        )}
       </div>
     </div>
   );
