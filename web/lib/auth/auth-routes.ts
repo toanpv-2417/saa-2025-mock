@@ -1,7 +1,7 @@
 import { ROUTES } from "@/lib/site-routes";
 
 export const AUTH_CALLBACK_PATH = "/auth/callback";
-export const POST_LOGIN_PATH = "/todo";
+export const POST_LOGIN_PATH = ROUTES.home;
 export const LOGIN_ERROR_PARAM = "error";
 
 export const LOGIN_ERROR_CODES = ["auth_failed", "session_expired"] as const;

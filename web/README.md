@@ -16,12 +16,12 @@ with an error naming the missing variables.
 
 ## Authentication
 
-- `/login` → "LOGIN With Google" → Google → Supabase → `/auth/callback` → `/todo` (per the MoMorph Login spec).
+- `/login` → "LOGIN With Google" → Google → Supabase → `/auth/callback` → `/` (Homepage SAA; the web Login spec says `/todo`, but no such screen exists and the iOS Login spec says Home).
   Every Google account may sign in; no domain restriction.
 - Public routes: `/login`, `/countdown`, `/auth/callback`. Everything else needs a session; `proxy.ts`
   refreshes the session cookie on each request and redirects to `/login`, and every protected page
   checks the user again on the server (`lib/auth/require-user.ts`).
-- A signed-in user who opens `/login` is sent to `/todo`.
+- A signed-in user who opens `/login` is sent to `/`.
 - Failed or cancelled sign-in → `/login?error=auth_failed`; an expired or revoked session →
   `/login?error=session_expired`. Messages follow the VN/EN language setting.
 - Sign out: account menu in the header → "Đăng xuất" / "Sign out" (server action).
@@ -54,7 +54,7 @@ Both values are public by design. Do not add a `service_role` / secret key: the 
 ### 3. Check it
 
 Run `npm run dev`, open `http://localhost:3000` (you land on `/login`), sign in with Google and confirm you
-reach `/todo`, then sign out from the header account menu.
+reach the homepage, then sign out from the header account menu.
 
 ## Commands
 

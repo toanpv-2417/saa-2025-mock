@@ -24,7 +24,7 @@ async function authCookieValue(context: BrowserContext) {
 test.describe("signed out", () => {
   test.use({ storageState: signedOutStorageState });
 
-  for (const path of ["/", "/awards-information", "/sun-kudos", "/standards", "/todo"]) {
+  for (const path of ["/", "/awards-information", "/sun-kudos", "/standards"]) {
     test(`protected ${path} redirects to /login without an error`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL(/\/login$/);
@@ -37,7 +37,7 @@ test.describe("signed out", () => {
     await expect(page).toHaveURL(/\/countdown$/);
   });
 
-  test("Google login shows loading, then lands on /todo with a session cookie", async ({ page, context }) => {
+  test("Google login shows loading, then lands on the homepage with a session cookie", async ({ page, context }) => {
     await page.goto("/login");
     let markBusy: (state: string) => void = () => {};
     const busyReported = new Promise<string>((resolve) => (markBusy = resolve));
@@ -55,12 +55,9 @@ test.describe("signed out", () => {
     await page.getByRole("button", { name: loginButtonName }).click();
     expect(await busyReported).toBe("busy");
 
-    await expect(page).toHaveURL(/\/todo$/);
-    await expect(page.getByRole("heading", { name: "TODO" })).toBeVisible();
-    expect(await authCookieValue(context)).toBeTruthy();
-
-    await page.goto("/");
     await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("heading", { name: "Hệ thống giải thưởng" })).toBeVisible();
+    expect(await authCookieValue(context)).toBeTruthy();
   });
 
   test("cancelling at Google returns to /login with the spec error message", async ({ page }) => {
@@ -129,9 +126,14 @@ test.describe("auth service outage", () => {
 });
 
 test.describe("signed in", () => {
-  test("visiting /login redirects to /todo", async ({ page }) => {
+  test("/todo no longer exists", async ({ page }) => {
+    const response = await page.goto("/todo");
+    expect(response?.status()).toBe(404);
+  });
+
+  test("visiting /login redirects to the homepage", async ({ page }) => {
     await page.goto("/login");
-    await expect(page).toHaveURL(/\/todo$/);
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test("sign out clears the session and protects pages again", async ({ page, context }) => {
