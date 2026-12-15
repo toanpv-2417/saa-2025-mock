@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { requireUser } from "@/lib/auth/require-user";
 import { getLocaleFromCookies } from "@/lib/i18n/get-locale-from-cookies";
 import { siteDictionaries, type SiteDictionary } from "@/lib/i18n/site-dictionaries";
 import { getNotifications } from "@/lib/services/saa-content-service";
@@ -12,6 +13,7 @@ interface SiteShellProps {
 }
 
 export async function SiteShell({ children }: SiteShellProps) {
+  await requireUser();
   const locale = await getLocaleFromCookies();
   const notifications = await getNotifications(locale);
   const dict = siteDictionaries[locale];

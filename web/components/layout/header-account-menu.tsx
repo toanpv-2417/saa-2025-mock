@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { UserIcon } from "@/components/ui/icons";
 import { MENU_ITEM_CLASS, PopoverMenuButton } from "@/components/ui/popover-menu-button";
+import { signOut } from "@/lib/auth/sign-out-action";
 import { ROUTES } from "@/lib/site-routes";
 
 interface HeaderAccountMenuProps {
@@ -24,9 +25,11 @@ export function HeaderAccountMenu({ label, profileLabel, signOutLabel }: HeaderA
           <Link href={ROUTES.home} role="menuitem" onClick={close} className={MENU_ITEM_CLASS}>
             {profileLabel}
           </Link>
-          <Link href={ROUTES.login} role="menuitem" onClick={close} className={MENU_ITEM_CLASS}>
-            {signOutLabel}
-          </Link>
+          <form action={signOut}>
+            <button type="submit" role="menuitem" className={MENU_ITEM_CLASS}>
+              {signOutLabel}
+            </button>
+          </form>
         </>
       )}
     </PopoverMenuButton>

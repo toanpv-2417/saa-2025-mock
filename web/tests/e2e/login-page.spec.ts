@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { signedOutStorageState } from "./support/fake-auth-session";
 
 const SUBTITLE = "Bắt đầu hành trình của bạn cùng SAA 2025.";
+
+test.use({ storageState: signedOutStorageState });
 
 test.describe("Login page", () => {
   test.beforeEach(async ({ page }) => {
@@ -43,17 +46,6 @@ test.describe("Login page", () => {
 
     await page.reload();
     await expect(page.getByRole("banner").getByRole("button", { name: /EN/ })).toBeVisible();
-  });
-
-  test("mock Google login shows loading then navigates to /todo", async ({ page }) => {
-    const button = page.getByRole("button", { name: /LOGIN With Google/i });
-    await button.click();
-    await expect(async () => {
-      const disabled = await button.isDisabled();
-      const busy = (await button.getAttribute("aria-busy")) === "true";
-      expect(disabled || busy).toBe(true);
-    }).toPass({ timeout: 2000 });
-    await expect(page).toHaveURL(/\/todo$/, { timeout: 5000 });
   });
 
   test("mobile 375x812 has no horizontal scroll", async ({ page }) => {

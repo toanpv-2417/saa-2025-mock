@@ -12,5 +12,6 @@ export interface Dictionary {
   tagline: string;
   loginButton: string;
   loginError: string;
+  sessionExpired: string;
   footer: string;
 }
