@@ -3,7 +3,6 @@ export const FAKE_SUPABASE_URL = `http://localhost:${FAKE_AUTH_PORT}`;
 export const FAKE_PUBLISHABLE_KEY = "e2e-publishable-key";
 export const AUTH_COOKIE_NAME = "sb-localhost-auth-token";
 
-export const UNAVAILABLE_ACCESS_TOKEN = "e2e-auth-service-unavailable";
 export const VALID_AUTH_CODE = "e2e-valid-code";
 export const VALID_REFRESH_TOKEN = "e2e-valid-refresh";
 export const REVOKED_REFRESH_TOKEN = "e2e-revoked-refresh";
@@ -40,6 +39,7 @@ export function fakeAccessToken(expiresAt: number, userMetadata: object = FAKE_U
 }
 
 export const VALID_ACCESS_TOKEN = fakeAccessToken(FAR_FUTURE_SECONDS);
+export const UNAVAILABLE_ACCESS_TOKEN = fakeAccessToken(FAR_FUTURE_SECONDS - 1);
 export const NO_AVATAR_ACCESS_TOKEN = fakeAccessToken(FAR_FUTURE_SECONDS, { full_name: FAKE_USER.user_metadata.full_name });
 
 export function fakeSession(options: { expiresAt?: number; refreshToken?: string; accessToken?: string } = {}) {
