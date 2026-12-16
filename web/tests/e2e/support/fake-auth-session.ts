@@ -16,7 +16,7 @@ export const FAKE_USER = {
   role: "authenticated",
   email: "e2e.member@example.com",
   app_metadata: { provider: "google", providers: ["google"] },
-  user_metadata: { full_name: "E2E Member" },
+  user_metadata: { full_name: "E2E Member", avatar_url: "https://lh3.googleusercontent.com/a/e2e-member=s96-c" },
   created_at: "2026-01-01T00:00:00Z",
 };
 
@@ -24,15 +24,23 @@ function base64url(value: string): string {
   return Buffer.from(value).toString("base64url");
 }
 
-export function fakeAccessToken(expiresAt: number): string {
+export function fakeAccessToken(expiresAt: number, userMetadata: object = FAKE_USER.user_metadata): string {
   const header = base64url(JSON.stringify({ alg: "HS256", typ: "JWT" }));
   const payload = base64url(
-    JSON.stringify({ sub: FAKE_USER.id, email: FAKE_USER.email, role: "authenticated", aud: "authenticated", exp: expiresAt }),
+    JSON.stringify({
+      sub: FAKE_USER.id,
+      email: FAKE_USER.email,
+      user_metadata: userMetadata,
+      role: "authenticated",
+      aud: "authenticated",
+      exp: expiresAt,
+    }),
   );
   return `${header}.${payload}.${base64url("e2e-signature")}`;
 }
 
 export const VALID_ACCESS_TOKEN = fakeAccessToken(FAR_FUTURE_SECONDS);
+export const NO_AVATAR_ACCESS_TOKEN = fakeAccessToken(FAR_FUTURE_SECONDS, { full_name: FAKE_USER.user_metadata.full_name });
 
 export function fakeSession(options: { expiresAt?: number; refreshToken?: string; accessToken?: string } = {}) {
   const expiresAt = options.expiresAt ?? FAR_FUTURE_SECONDS;

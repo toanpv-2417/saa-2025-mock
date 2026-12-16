@@ -4,6 +4,7 @@ import {
   FAKE_USER,
   fakeSession,
   UNAVAILABLE_ACCESS_TOKEN,
+  NO_AVATAR_ACCESS_TOKEN,
   VALID_ACCESS_TOKEN,
   VALID_AUTH_CODE,
   VALID_REFRESH_TOKEN,
@@ -49,7 +50,9 @@ async function handle(request: IncomingMessage, response: ServerResponse) {
     if (request.headers.authorization === `Bearer ${UNAVAILABLE_ACCESS_TOKEN}`) {
       return send(response, 503, { code: 503, msg: "service unavailable" });
     }
-    const authorized = request.headers.authorization === `Bearer ${VALID_ACCESS_TOKEN}`;
+    const authorized = [VALID_ACCESS_TOKEN, NO_AVATAR_ACCESS_TOKEN].some(
+      (token) => request.headers.authorization === `Bearer ${token}`,
+    );
     return authorized ? send(response, 200, FAKE_USER) : send(response, 401, { code: 401, msg: "invalid JWT" });
   }
 

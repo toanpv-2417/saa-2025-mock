@@ -4,6 +4,8 @@ import {
   authCookie,
   fakeSession,
   FAKE_SUPABASE_URL,
+  FAKE_USER,
+  NO_AVATAR_ACCESS_TOKEN,
   REVOKED_REFRESH_TOKEN,
   UNAVAILABLE_ACCESS_TOKEN,
   signedOutStorageState,
@@ -134,6 +136,33 @@ test.describe("signed in", () => {
   test("visiting /login redirects to the homepage", async ({ page }) => {
     await page.goto("/login");
     await expect(page).toHaveURL(/\/$/);
+  });
+
+  test("header shows the Google name and avatar of the signed-in user", async ({ page }) => {
+    await page.route(FAKE_USER.user_metadata.avatar_url, (route) =>
+      route.fulfill({ path: "public/assets/kudos/avatars/avatar-1.png", contentType: "image/png" }),
+    );
+    await page.goto("/");
+    const accountButton = page.getByRole("banner").getByRole("button", { name: "Tài khoản" });
+    const avatar = accountButton.getByRole("img", { name: FAKE_USER.user_metadata.full_name });
+    await expect(avatar).toHaveAttribute("src", FAKE_USER.user_metadata.avatar_url);
+    await expect(avatar).toHaveJSProperty("complete", true);
+    expect(await avatar.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+
+    await accountButton.click();
+    const menu = page.getByRole("menu", { name: "Tài khoản" });
+    await expect(menu.getByText(FAKE_USER.user_metadata.full_name)).toBeVisible();
+    await expect(menu.getByText(FAKE_USER.email)).toBeVisible();
+  });
+
+  test("header falls back to the user icon when the account has no avatar", async ({ page, context }) => {
+    await context.clearCookies();
+    await context.addCookies([authCookie(fakeSession({ accessToken: NO_AVATAR_ACCESS_TOKEN }))]);
+    await page.goto("/");
+    const accountButton = page.getByRole("banner").getByRole("button", { name: "Tài khoản" });
+    await expect(accountButton.getByRole("img")).toHaveCount(0);
+    await accountButton.click();
+    await expect(page.getByRole("menu", { name: "Tài khoản" }).getByText(FAKE_USER.user_metadata.full_name)).toBeVisible();
   });
 
   test("sign out clears the session and protects pages again", async ({ page, context }) => {
