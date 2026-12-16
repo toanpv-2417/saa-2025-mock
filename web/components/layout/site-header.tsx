@@ -6,6 +6,7 @@ import { dictionaries } from "@/lib/i18n/dictionaries";
 import type { SiteDictionary } from "@/lib/i18n/site-dictionaries";
 import type { Locale } from "@/lib/i18n/types";
 import { MAIN_NAV, ROUTES } from "@/lib/site-routes";
+import type { SessionUser } from "@/types/auth";
 import type { NotificationItem } from "@/types/saa";
 import { HeaderAccountMenu } from "./header-account-menu";
 import { HeaderMobileNavMenu } from "./header-mobile-nav-menu";
@@ -15,9 +16,10 @@ interface SiteHeaderProps {
   locale: Locale;
   dict: SiteDictionary;
   notifications: NotificationItem[];
+  user: SessionUser;
 }
 
-export function SiteHeader({ locale, dict, notifications }: SiteHeaderProps) {
+export function SiteHeader({ locale, dict, notifications, user }: SiteHeaderProps) {
   const links = MAIN_NAV.map((item) => ({ href: item.href, label: dict.nav[item.key] }));
   return (
     <header className="fixed inset-x-0 top-0 z-20 flex h-20 items-center justify-between gap-2 bg-header-dark px-4 py-3 backdrop-blur-sm md:px-12 xl:px-36">
@@ -41,7 +43,7 @@ export function SiteHeader({ locale, dict, notifications }: SiteHeaderProps) {
       <div className="flex items-center gap-1 sm:gap-4">
         <HeaderNotificationMenu label={dict.notifications} emptyText={dict.noNotifications} items={notifications} />
         <LanguageSwitcherDropdown current={locale} label={dictionaries[locale].languageLabel} />
-        <HeaderAccountMenu label={dict.account} profileLabel={dict.profile} signOutLabel={dict.signOut} />
+        <HeaderAccountMenu user={user} label={dict.account} profileLabel={dict.profile} signOutLabel={dict.signOut} />
       </div>
     </header>
   );
