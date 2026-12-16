@@ -43,10 +43,8 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     },
   });
 
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+  const { data, error } = await supabase.auth.getClaims();
+  const user = data?.claims.sub ? data.claims : null;
   const { pathname } = request.nextUrl;
 
   if (user && pathname === ROUTES.login) {
